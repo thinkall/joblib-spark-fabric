@@ -12,11 +12,12 @@ The upstream Apache-2.0 license and attribution are retained; fork changes are r
 ## Installation
 
 Minimum requirements: Python 3.13, joblib 1.5.0, and PySpark 4.0.
-The tested range currently extends through Python 3.14 and PySpark 4.3.0,
+The tested range currently extends through Python 3.15 and PySpark 4.3.0,
 for both classic Spark and Spark Connect.
 
 Use mutually compatible versions: Python 3.14 requires PySpark 4.1 or newer
-and a joblib release that supports Python 3.14.
+and a joblib release that supports Python 3.14. On Python 3.15, use
+PySpark 4.3.0 and joblib 1.6.0 or newer.
 
 **Do not install `joblibspark` and `joblibspark-fabric` together:** both provide
 the same import namespace. To migrate an existing environment:
@@ -68,9 +69,9 @@ python -m build
 python -m twine check dist/*
 ```
 
-CI uses one explicit matrix: Python 3.13 with Spark 4.0-4.3, plus Python 3.14
-with Spark 4.2-4.3. The Spark 4.0 baseline pins joblib 1.5.0; other combinations
-use a current joblib >=1.5.0. Every combination runs in classic and Connect modes,
+CI covers Python 3.13 with Spark 4.0-4.3, Python 3.14 with Spark 4.2-4.3,
+and Python 3.15 with Spark 4.3.0. The Spark 4.0 baseline pins joblib 1.5.0;
+other combinations use a current joblib. Every combination runs in classic and Connect modes,
 without exclusions. Integration tests use Java 21 and local Spark clusters;
 the simulated GPU resource tests require Linux.
 To run Connect tests, set `TEST_SPARK_CONNECT=true`.
@@ -101,8 +102,9 @@ without a context override) is checked on the driver, not misreported as distrib
 execution. Internal backend hooks are exercised through these user calls; this is
 not a claim to implement every option of every joblib backend.
 
-Container CI covers Python 3.13 with Spark 4.0.0 and Python 3.14 with Spark 4.2.0
-and 4.3.0, in both modes. All containers share one GitHub runner, so this verifies
+Container CI covers Python 3.13 with Spark 4.0.0, Python 3.14 with Spark 4.2.0
+and 4.3.0, and Python 3.15 with Spark 4.3.0 in both modes.
+All containers share one GitHub runner, so this verifies
 container/network isolation, not separate physical machines or real GPU computation.
 Workers advertise two synthetic GPU addresses solely to test resource scheduling.
 Like the existing `TestSimulatedGPUResources` tests, these checks do not require
