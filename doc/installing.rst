@@ -7,9 +7,10 @@ The Python import namespace remains ``joblibspark``.
 Requirements
 ------------
 
-Use Python 3.13-3.14, joblib >=1.5.0, and PySpark 4.0 through 4.3.0.
+Use Python 3.13-3.15, joblib >=1.5.0, and PySpark 4.0 through 4.3.0.
 Classic Spark and Spark Connect are supported. Python 3.14 requires
-PySpark 4.1 or newer and a compatible joblib release.
+PySpark 4.1 or newer and a compatible joblib release. Python 3.15 requires
+PySpark 4.3.0 and joblib >=1.6.0.
 
 Installation
 ------------

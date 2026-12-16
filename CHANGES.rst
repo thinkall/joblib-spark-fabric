@@ -1,6 +1,12 @@
 Latest changes
 ===============
 
+Release 0.7.2
+-------------
+
+* Support Python 3.15 with joblib 1.6+ and PySpark 4.3.0. Add classic Spark
+  and Spark Connect coverage to the local and distributed test matrices.
+
 Release 0.7.1
 -------------
 
